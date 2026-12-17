@@ -20,8 +20,8 @@
     "require": {
         "php" : ">= 7.0",
         "ext-dom": "*",
-        "phpmailer/phpmailer": "^6.1",
-        "soundasleep/html2text": "~0.3",
+        "phpmailer/phpmailer": "^6.1 || ^7.0",
+        "soundasleep/html2text": "^1.0 || ^2.0",
         "nfephp-org/sped-common": "^5.0"
     },
     "require-dev": {
