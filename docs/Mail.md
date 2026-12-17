@@ -40,6 +40,10 @@ try {
     $addresses = ['seu@email.com.br'];
     //se esse array for passado serão enviados emails para os endereços indicados apenas
     //e os endereços contidos no xml serão ignorados
+
+    //(OPCIONAL) endereços que receberão uma cópia oculta (BCC)
+    //ex. contabilidade, sem que os destinatários vejam esses endereços
+    $mail->setAddressesBCC(['contador@email.com.br']);
     
     //envia emails
     $mail->send($addresses);
@@ -159,6 +163,15 @@ Repare que esse template tem as seguintes variáveis que serão substituidas em 
 - {numero} = Numero do documentos (ex. nNF)
 - {emitente} = Razão Social do emitente (ex. xNome)
 - {valor} = Valor total do documento (ex.vNF)
+
+
+## function setAddressesBCC($addresses)
+
+Método que indica os endereços que receberão uma cópia oculta (BCC) do email. Os destinatários não verão esses endereços.
+
+$addresses = (OPCIONAL) ['<endereços de email>']
+
+> NOTA: Os endereços repetidos são REMOVIDOS e validados quanto ao seu conteúdo, os que não passarem na validação também serão REMOVIDOS. A lista vale para o próximo envio e é limpa após o envio realizado.
 
 
 ## function send($addresses)
