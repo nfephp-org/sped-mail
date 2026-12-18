@@ -17,7 +17,7 @@ namespace NFePHP\Mail;
 use NFePHP\Mail\Base;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
-use Html2Text\Html2Text;
+use Soundasleep\Html2Text;
 use NFePHP\Common\Certificate;
 
 
@@ -64,7 +64,7 @@ final class Mail extends Base
      * @param \stdClass                           $config configuração
      * @param null|\PHPMailer\PHPMailer\PHPMailer $mailer classe
      */
-    public function __construct(\stdClass $config, PHPMailer $mailer = null)
+    public function __construct(\stdClass $config, ?PHPMailer $mailer = null)
     {
         $this->mail = $mailer;
         if (is_null($mailer)) {
@@ -308,7 +308,7 @@ final class Mail extends Base
         $htmltemplate = '',
         $pfx = null,
         $password = null,
-        PHPMailer $mailer = null
+        ?PHPMailer $mailer = null
     ) {
         $mail = new static($config, $mailer);
         $mail->loadDocuments($xml, $pdf);
