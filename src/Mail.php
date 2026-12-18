@@ -207,6 +207,27 @@ final class Mail extends Base
     }
 
     /**
+     * Set addresses to receive a blind carbon copy (BCC)
+     * Invalid and repeated addresses are ignored
+     *
+     * @param array $addresses endereços
+     *
+     * @return void
+     */
+    public function setAddressesBCC(array $addresses = [])
+    {
+        $addresses = array_map(
+            array($this, 'clearAddressString'),
+            $addresses
+        );
+        $addresses = array_filter(
+            $addresses,
+            array($this, 'checkEmailAddress')
+        );
+        $this->addressesBCC = array_values(array_unique($addresses));
+    }
+
+    /**
      * Send mail
      * If no parameter was passed, only the email address contained in
      * the xml will be used
@@ -227,6 +248,9 @@ final class Mail extends Base
         }
         foreach ($this->addresses as $address) {
             $this->mail->addAddress($address);
+        }
+        foreach ($this->addressesBCC as $address) {
+            $this->mail->addBCC($address);
         }
         $body = $this->render();
         $this->mail->isHTML(true);
@@ -256,6 +280,7 @@ final class Mail extends Base
         }
         $this->mail->clearAllRecipients();
         $this->mail->clearAttachments();
+        $this->addressesBCC = [];
         !empty($cert) ? unlink($cert) : null;
         !empty($key) ? unlink($key) : null;
         return true;

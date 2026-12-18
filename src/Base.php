@@ -175,6 +175,13 @@ class Base
      */
     protected $addresses = [];
     /**
+     * Addresses to send a blind carbon copy (BCC)
+     * This array should be repeated fields removed
+     *
+     * @var array
+     */
+    protected $addressesBCC = [];
+    /**
      * Assunto do email
      *
      * @var string
